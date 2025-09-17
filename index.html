@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>じゃんけんゲーム</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffe6f0, #ffffff);
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+    }
+    h1 {
+      color: #ff66a3;
+      margin-bottom: 0.25rem;
+      letter-spacing: .05em;
+    }
+    .sub {
+      margin: 0.25rem 0 1.25rem;
+      font-size: 1.25rem;
+    }
+    .btn {
+      display: block;
+      width: min(420px, 90vw);
+      margin: 0.6rem auto;
+      padding: 0.9rem 1.2rem;
+      font-size: 1.25rem;
+      border: 0;
+      border-radius: 12px;
+      background: #ff99cc;
+      color: #fff;
+      cursor: pointer;
+      transition: transform .06s ease, background .2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { background: #ff66a3; }
+    #result {
+      margin-top: 1.4rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    footer { margin-top: 2rem; font-size: .9rem; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>じゃんけんゲーム ✊✌️🖐️</h1>
+  <div class="sub">✋ 選んでね：</div>
+
+  <button class="btn" onclick="play('グー')">✊ グー</button>
+  <button class="btn" onclick="play('チョキ')">✌️ チョキ</button>
+  <button class="btn" onclick="play('パー')">🖐️ パー</button>
+
+  <div id="result"></div>
+
+  <footer>© Riko Janken</footer>
+
+  <script>
+    'use strict';
+    const CHOICES = ['グー', 'チョキ', 'パー'];
+    const BEATS = { 'グー': 'チョキ', 'チョキ': 'パー', 'パー': 'グー' };
+
+    function play(player) {
+      const cpu = CHOICES[Math.floor(Math.random() * 3)];
+      let text = `あなた：${player}　／　CPU：${cpu}<br>`;
+      if (player === cpu) {
+        text += '⇒ 結果：あいこ！✨';
+      } else if (BEATS[player] === cpu) {
+        text += '⇒ 結果：あなたの勝ち！🎉';
+      } else {
+        text += '⇒ 結果：あなたの負け…💦';
+      }
+      document.getElementById('result').innerHTML = text;
+    }
+  </script>
+</body>
+</html>
